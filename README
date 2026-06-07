@@ -1,0 +1,15 @@
+Nombres de los integrantes:
+  Ricardo Gabriel Bracenas Benítez 10118
+  Daniela Lendalí Valle Campos 10093
+
+Descripción del proyecto
+En esta practica 1 se hace la implementación fisica por primera vez de un sistema en tiempo real, el programa implementa 4 tareas: led rapido que parpadea cada 100 ms, led lento que parpadea cada 500 ms, sensor, que contiene un botón qque identifica cuando esta presionado, y monitor, se encarga de mostrar el estado del programa en consola.
+El programa se ejecuta en una ESP32, donde se inicia con el botón en el Pin2, integrado a la tarjeta parpadeando a la frecuencia de 100 ms, cuando se presión el boton, Pin 0 comienza a parpadear el led de forma rapida con frecuencia de 500 ms, inmediatamente después, los 5 segundos posteriores se hace una lectura de un potenciometro popr medio de ADC, y finalizando esos 5 segundos, el led regresa a parpadear a 100 ms. 
+
+
+
+Salida UART [LED_R], [LED_L], [SENS], [MON]
+![alt text](image.png)
+
+
+Salida UART [IDLE]
