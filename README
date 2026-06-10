@@ -2,14 +2,40 @@ Nombres de los integrantes:
   Ricardo Gabriel Bracenas Benítez 10118
   Daniela Lendalí Valle Campos 10093
 
+
 Descripción del proyecto
-En esta practica 1 se hace la implementación fisica por primera vez de un sistema en tiempo real, el programa implementa 4 tareas: led rapido que parpadea cada 100 ms, led lento que parpadea cada 500 ms, sensor, que contiene un botón qque identifica cuando esta presionado, y monitor, se encarga de mostrar el estado del programa en consola.
-El programa se ejecuta en una ESP32, donde se inicia con el botón en el Pin2, integrado a la tarjeta parpadeando a la frecuencia de 100 ms, cuando se presión el boton, Pin 0 comienza a parpadear el led de forma rapida con frecuencia de 500 ms, inmediatamente después, los 5 segundos posteriores se hace una lectura de un potenciometro popr medio de ADC, y finalizando esos 5 segundos, el led regresa a parpadear a 100 ms. 
+  En esta practica 1 se hace la implementación física por primera vez de un sistema en tiempo real, el programa implementa 4 tareas: led rápido que parpadea cada 100 ms, led lento que parpadea cada 500 ms, sensor, que contiene un botón que identifica cuando está presionado, y monitor, se encarga de mostrar el estado del programa en consola. El programa se ejecuta en una ESP32, donde se inicia con el botón en el Pin2, integrado a la tarjeta parpadeando a la frecuencia de 100 ms, cuando se presiona el botón, Pin 0 comienza a parpadear el led de forma lenta con frecuencia de 500 ms, inmediatamente después, los 5 segundos posteriores se hace una lectura de un potenciómetro por medio de ADC, y finalizando esos 5 segundos, el led regresa a parpadear a 100 ms.
+
+
+Capturas de pantalla
+  Salida UART [LED_R], [LED_L], [SENS], [MON]
+  ![alt text](image.png)
+
+  Salida UART [IDLE]
+  ![alt text](image-1.png)
 
 
 
-Salida UART [LED_R], [LED_L], [SENS], [MON]
-![alt text](image.png)
+Preguntas de análisis
+
+  Por qué la variable g_ledRapido debe declararse como volatile? ¿Que ocurre si se omite esa palabra clave?
+    Se declara así porque es accedida por varias tareas y el compilador podría usarla de forma incorrecta, ya que puede cambiar en cualquier momento. Si se omite esta palabra, el compilador puede asumir que la variable nunca cambia y no es así y el sistema quedaría atorado en algún punto.
+
+  ¿En que momento exacto aparece el mensaje [IDLE] en la terminal? Describe el estado de las cuatro tareas en ese instante.
+    Es cuando no hay tareas que ejecutar, están bloqueadas o suspendidas, es cuando se finaliza la ejecución de la tarea del led lento. Las tres tareas están bloqueadas, excepto la del Led Rápido porque esa está suspendida al presionar el botón.
+
+  ¿Que diferencia existe entre vTaskDelay() y vTaskDelayUntil()? ¿En cual de las tareas de esta practica seria mas apropiado usar vTaskDelayUntil?
+    Para TaskDelayUntil se necesita para las tareas que necesitan un tiempo preciso, el periodo es constante y para vTaskDelay es para las que no requieren periodo exacto, y pueden acumular tiempos basura. Para esta practica es más apropiado para el parpadeo de los leds con tiempos exactos de 100 ms y 500 ms.
+
+  ¿Por que vTaskLedRapido tiene prioridad menor que vTaskMonitor? Describe que ocurriria si se invirtieran esas prioridades.
+    Porque en esta parte se está diciendo que se imprima en el monitor antes que se ejecute la tarea de led rápido, si hay condición de carrera, se le da prioridad al monitor que al led, la tarea del led puede esperar. Si se invirtieran el monitor se dejaría en segundo lugar y la tarea del led primero, entonces el botón solo se ejecutaría cuando el led esté bloqueado o en delay.
+
+  ¿Que riesgo existe al leer una variable volatile desde dos tareas distintas sin proteccion?
+    Se hacen las condiciones de carrera, ya que dos tareas tratan de acceder a la misma variable al mismo tiempo, y leerlas también al mismo tiempo y pueden causar error en la ejecución del código.
+
+  Investiga el concepto de seccion critica.
+    Un bloque de código que accede a recursos compartidos y no debe de ser interrumpido mientras se ejecuta, el planificador no debe de cambiar de tarea mientras se ejecuta esa sección.
 
 
-Salida UART [IDLE]
+Conclusión 
+  La práctica nos enseñó los fundamentos de los sistemas operativos en tiempo real, como la creación de tareas, asignación de prioridades y los estados de una tarea, así como la comunicación mediante variables compartidas. Aprendimos a configurar el entorno de trabajo con Visula Studio, comenzar a usar GitHub para respaldar los códigos en repositorios, y repasamos cómo separar el código en archivos .c y .h para que se vean mas limpios. También recordamos conceptos como variables, condiciones de carrera y el uso de la sintaxis adecuada, ya que teniamos mucho tiempo sin programar. Finalmente, comprendimos la diferencia entre vTaskDelay() y vTaskDelayUntil() al responder las preguntas.

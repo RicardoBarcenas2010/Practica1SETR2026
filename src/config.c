@@ -1,3 +1,15 @@
+/**
+ * @file    config.c
+ * @brief   Implementación de inicialización de hardware y definición de variables
+ * @author  Ricardo Bárcenas, Daniela Valle
+ * 
+ * @details Este archivo contiene la definición de las variables globales
+ *          (g_ledRapido, g_botonPres, g_sensorActivo, g_idleMessagePrinted),
+ *          los handles de las tareas y las funciones init_gpio() e init_adc()
+ *          que configuran el LED, el botón y el ADC para el potenciómetro.
+ */
+
+
 #include "config.h"
 #include "driver/gpio.h"
 #include "esp_adc/adc_oneshot.h"
@@ -6,6 +18,7 @@
 volatile bool g_ledRapido = true;
 volatile bool g_botonPres = false;
 volatile bool g_sensorActivo = false;
+volatile bool g_idleMessagePrinted = false;
 
 TaskHandle_t hLedRapido = NULL;
 TaskHandle_t hLedLento = NULL;

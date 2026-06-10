@@ -1,3 +1,16 @@
+/**
+ * @file    task_monitor.c
+ * @brief   Tarea de monitoreo
+ * @author  Ricardo Bárcenas, Daniela Valle
+ * 
+ * @details Prioridad: 4  | Stack: 3072 bytes
+ * 
+ * Funcionamiento:
+ * - Lee el estado del botón en GPIO0 cada ciclo (polling)
+ * - Detecta flanco de bajada (botón presionado) comparando con estado anterior
+ * - Al presionar el botón: cambia a modo lento y reanuda vTaskLedLento
+ */
+
 #include "task_monitor.h"
 #include "config.h"
 #include "driver/gpio.h"
@@ -18,10 +31,12 @@ void vTaskMonitor(void *pvParameters)
             printf("\r\n[MON] *** BOTON PRESIONADO *** tick:%lu\r\n",
                    xTaskGetTickCount());
             
+
+        // Si esta en modo rápido, cambiar a lento
             if (g_ledRapido)
             {
-                g_botonPres = true;
-                g_ledRapido = false;
+                g_botonPres = true; //Cambiar estado del boton
+                g_ledRapido = false; //cambiar el modo de parpadeo
                 vTaskResume(hLedLento);
             }
         }

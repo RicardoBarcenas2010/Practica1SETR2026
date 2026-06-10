@@ -1,4 +1,19 @@
-#include "task_sensor.h"
+/**
+ * @file    task_sensor.c
+ * @brief   Tarea que lee el potenciómetro por ADC y reporta por UART
+ * @author  Ricardo Bárcenas, Daniela Valle
+ * 
+ * @details Prioridad: 3 | Stack: 2048 bytes
+ * 
+ * Funcionamiento:
+ * - Se ejecuta cada 300ms (vTaskDelay)
+ * - Solo realiza la lectura si g_sensorActivo == true (modo lento activo)
+ * - Lee el valor ADC de 12 bits del GPIO34
+ * - Convierte el valor crudo a voltaje (0-3.3V)
+ * - Imprime por UART
+ */
+
+ 
 #include "config.h"
 #include <stdio.h>
 

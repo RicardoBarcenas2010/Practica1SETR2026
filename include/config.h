@@ -1,3 +1,16 @@
+/**
+ * @file    config.h
+ * @brief   Configuración global del sistema - Pines, variables y handles
+ * @author  Ricardo Bárcenas, Daniela Valle
+ * 
+ * @details Este archivo define los pines GPIO utilizados (LED=2, BOTON=0, ADC=34),
+ *          declara las variables compartidas volátiles que se usan para la
+ *          comunicación entre tareas, los handles de las tareas y los prototipos
+ *          de funciones de inicialización.
+ * 
+ */
+
+
 #ifndef CONFIG_H
 #define CONFIG_H
 
@@ -16,6 +29,7 @@
 extern volatile bool g_ledRapido;
 extern volatile bool g_botonPres;
 extern volatile bool g_sensorActivo;
+extern volatile bool g_idleMessagePrinted;
 
 // ==================== HANDLES ====================
 extern TaskHandle_t hLedRapido;
